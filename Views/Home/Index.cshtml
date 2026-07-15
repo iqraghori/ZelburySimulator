@@ -1,0 +1,255 @@
+﻿@{
+ViewData["Title"] = "Home";
+ViewData["ActivePage"] = "Home";
+Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="home-page">
+
+```
+<!-- Hero Section -->
+<div class="hero">
+    <div class="hero-icon">
+        <i class="fas fa-wave-square"></i>
+    </div>
+    <h1 class="hero-title">Queueing Theory Simulator</h1>
+    <p class="hero-subtitle">
+        Calculate queue performance metrics instantly using
+        M/M/1, M/G/1, G/G/1, M/M/s, and M/G/s models with full formula breakdown.
+    </p>
+</div>
+
+<!-- Model Cards -->
+<div class="model-cards">
+
+    <!-- M/M/1 Card -->
+    <div class="model-card card-blue">
+        <div class="card-icon">
+            <i class="fas fa-server"></i>
+        </div>
+        <h3>M/M/1 Model</h3>
+        <p class="card-desc">
+            Poisson arrivals with Exponential service time and a single server.
+            The most fundamental queueing model.
+        </p>
+        <ul class="card-features">
+            <li><i class="fas fa-check"></i> Traffic Intensity (ρ)</li>
+            <li><i class="fas fa-check"></i> Avg Customers in Queue (Lq)</li>
+            <li><i class="fas fa-check"></i> Avg Wait Time (Wq)</li>
+            <li><i class="fas fa-check"></i> Little's Law Verification</li>
+        </ul>
+        <div class="card-inputs">
+            <span class="input-tag">λ Arrival Rate</span>
+            <span class="input-tag">μ Service Rate</span>
+        </div>
+        <a asp-controller="Simulation" asp-action="MM1" class="btn-card">
+            Calculate M/M/1 <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <!-- M/G/1 Card -->
+    <div class="model-card card-purple">
+        <div class="card-icon">
+            <i class="fas fa-cogs"></i>
+        </div>
+        <h3>M/G/1 Model</h3>
+        <p class="card-desc">
+            Poisson arrivals with General service time distribution.
+            Uses the Pollaczek-Khinchine (P-K) formula.
+        </p>
+        <ul class="card-features">
+            <li><i class="fas fa-check"></i> P-K Formula for Lq</li>
+            <li><i class="fas fa-check"></i> Service Time Variance (σ²)</li>
+            <li><i class="fas fa-check"></i> Avg Wait in Queue (Wq)</li>
+            <li><i class="fas fa-check"></i> Avg in System (L)</li>
+        </ul>
+        <div class="card-inputs">
+            <span class="input-tag">λ Arrival Rate</span>
+            <span class="input-tag">μ Service Rate</span>
+            <span class="input-tag">σ² Variance</span>
+        </div>
+        <a asp-controller="Simulation" asp-action="MG1" class="btn-card">
+            Calculate M/G/1 <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <!-- G/G/1 Card -->
+    <div class="model-card card-teal">
+        <div class="card-icon">
+            <i class="fas fa-project-diagram"></i>
+        </div>
+        <h3>G/G/1 Model</h3>
+        <p class="card-desc">
+            General arrivals and General service time. Uses the
+            Kingman approximation formula for performance metrics.
+        </p>
+        <ul class="card-features">
+            <li><i class="fas fa-check"></i> CV² of Arrivals (Ca²)</li>
+            <li><i class="fas fa-check"></i> CV² of Service (Cs²)</li>
+            <li><i class="fas fa-check"></i> Kingman Approximation</li>
+            <li><i class="fas fa-check"></i> CV Interpretation</li>
+        </ul>
+        <div class="card-inputs">
+            <span class="input-tag">λ Arrival Rate</span>
+            <span class="input-tag">μ Service Rate</span>
+            <span class="input-tag">σa² Arrival Var</span>
+            <span class="input-tag">σs² Service Var</span>
+        </div>
+        <a asp-controller="Simulation" asp-action="GG1" class="btn-card">
+            Calculate G/G/1 <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <!-- M/M/s Card -->
+    <div class="model-card card-orange">
+        <div class="card-icon">
+            <i class="fas fa-network-wired"></i>
+        </div>
+        <h3>M/M/s Model</h3>
+        <p class="card-desc">
+            Poisson arrivals with Exponential service time and multiple servers.
+            Used for systems with parallel service channels.
+        </p>
+        <ul class="card-features">
+            <li><i class="fas fa-check"></i> Multiple Server Utilization</li>
+            <li><i class="fas fa-check"></i> Probability of Waiting (Pw)</li>
+            <li><i class="fas fa-check"></i> Avg Queue Length (Lq)</li>
+            <li><i class="fas fa-check"></i> Avg Waiting Time (Wq)</li>
+        </ul>
+        <div class="card-inputs">
+            <span class="input-tag">λ Arrival Rate</span>
+            <span class="input-tag">μ Service Rate</span>
+            <span class="input-tag">s Servers</span>
+        </div>
+        <a asp-controller="Simulation" asp-action="MMS" class="btn-card">
+            Calculate M/M/s <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <!-- M/G/s Card -->
+    <div class="model-card card-red">
+        <div class="card-icon">
+            <i class="fas fa-layer-group"></i>
+        </div>
+        <h3>M/G/s Model</h3>
+        <p class="card-desc">
+            Poisson arrivals with General service time and multiple servers.
+            Advanced model using approximation techniques.
+        </p>
+        <ul class="card-features">
+            <li><i class="fas fa-check"></i> Service Variance (σ²)</li>
+            <li><i class="fas fa-check"></i> Multi-server approximation</li>
+            <li><i class="fas fa-check"></i> Avg Queue Length (Lq)</li>
+            <li><i class="fas fa-check"></i> Avg Waiting Time (Wq)</li>
+        </ul>
+        <div class="card-inputs">
+            <span class="input-tag">λ Arrival Rate</span>
+            <span class="input-tag">μ Service Rate</span>
+            <span class="input-tag">σ² Variance</span>
+            <span class="input-tag">s Servers</span>
+        </div>
+        <a asp-controller="Simulation" asp-action="MGS" class="btn-card">
+            Calculate M/G/s <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+<!-- M/M/1 Simulation Card -->
+    <div class="model-card card-teal">
+        <div class="card-icon">
+            <i class="fas fa-flask"></i>
+        </div>
+        <h3>M/M/1 Simulation</h3>
+        <p class="card-desc">
+            Discrete-event simulation of a single-server queue.
+            Generates a full simulation table and Gantt chart.
+        </p>
+        <ul class="card-features">
+            <li><i class="fas fa-check"></i> Exponential inter-arrival times</li>
+            <li><i class="fas fa-check"></i> Exponential service times</li>
+            <li><i class="fas fa-check"></i> Wait, turnaround, response times</li>
+            <li><i class="fas fa-check"></i> Gantt chart output</li>
+        </ul>
+        <div class="card-inputs">
+            <span class="input-tag">λ Arrival Rate</span>
+            <span class="input-tag">μ Service Rate</span>
+            <span class="input-tag">n Customers</span>
+        </div>
+        <a asp-controller="SimulationRun" asp-action="MM1Sim" class="btn-card">
+            Run Simulation <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <!-- M/M/2 Simulation Card -->
+    <div class="model-card card-purple">
+        <div class="card-icon">
+            <i class="fas fa-users-cog"></i>
+        </div>
+        <h3>M/M/2 Simulation</h3>
+        <p class="card-desc">
+            Discrete-event simulation of a two-server queue.
+            Each arrival is routed to whichever server frees up first.
+        </p>
+        <ul class="card-features">
+            <li><i class="fas fa-check"></i> Exponential inter-arrival times</li>
+            <li><i class="fas fa-check"></i> Exponential service times</li>
+            <li><i class="fas fa-check"></i> Wait, turnaround, response times</li>
+            <li><i class="fas fa-check"></i> Per-server Gantt chart output</li>
+        </ul>
+        <div class="card-inputs">
+            <span class="input-tag">λ Arrival Rate</span>
+            <span class="input-tag">μ Service Rate</span>
+            <span class="input-tag">n Customers</span>
+        </div>
+        <a asp-controller="SimulationRun" asp-action="MM2Sim" class="btn-card">
+            Run Simulation <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <!-- M/G/2 Simulation Card -->
+    <div class="model-card card-red">
+        <div class="card-icon">
+            <i class="fas fa-layer-group"></i>
+        </div>
+        <h3>M/G/2 Simulation</h3>
+        <p class="card-desc">
+            Discrete-event simulation of a two-server queue with a
+            General service-time distribution (Exponential, Normal, or Uniform).
+        </p>
+        <ul class="card-features">
+            <li><i class="fas fa-check"></i> Exponential inter-arrival times</li>
+            <li><i class="fas fa-check"></i> Choice of service distribution</li>
+            <li><i class="fas fa-check"></i> Wait, turnaround, response times</li>
+            <li><i class="fas fa-check"></i> Per-server Gantt chart output</li>
+        </ul>
+        <div class="card-inputs">
+            <span class="input-tag">λ Arrival Rate</span>
+            <span class="input-tag">Service Distribution</span>
+            <span class="input-tag">n Customers</span>
+        </div>
+        <a asp-controller="SimulationRun" asp-action="MG2Sim" class="btn-card">
+            Run Simulation <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+
+</div>
+
+<!-- Info Section -->
+<div class="info-section">
+    <div class="info-card">
+        <i class="fas fa-lightbulb"></i>
+        <h4>Little's Law</h4>
+        <p>L = λ × W &nbsp;|&nbsp; Lq = λ × Wq</p>
+    </div>
+    <div class="info-card">
+        <i class="fas fa-exclamation-triangle"></i>
+        <h4>Stability Condition</h4>
+        <p>ρ = λ/μ must be less than 1</p>
+    </div>
+    <div class="info-card">
+        <i class="fas fa-calculator"></i>
+        <h4>Full Formula Breakdown</h4>
+        <p>Every result shows formula, substitution and answer</p>
+    </div>
+</div>
+```
+
+</div>

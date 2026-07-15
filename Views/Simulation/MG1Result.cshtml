@@ -1,0 +1,116 @@
+@model ZelburySimulator.Models.MG1ResultModel
+@{
+    ViewData["Title"] = "M/G/1 Results";
+    ViewData["ActivePage"] = "MG1";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="sim-page">
+    <div class="page-header">
+        <div class="page-header-icon purple">
+            <i class="fas fa-cogs"></i>
+        </div>
+        <div>
+            <h1>M/G/1 Results</h1>
+            <p>λ = @Model.Lambda.ToString("F4") / @Model.TimeUnit &nbsp;|&nbsp; μ = @Model.Mu.ToString("F4") / @Model.TimeUnit &nbsp;|&nbsp; σ² = @Model.SigmaSquared.ToString("F4") @Model.TimeUnit² &nbsp;|&nbsp; Service dist: @Model.ServiceDistType</p>
+        </div>
+    </div>
+
+    <div class="stability-banner @(Model.IsStable ? "stable" : "unstable")">
+        <i class="fas @(Model.IsStable ? "fa-check-circle" : "fa-times-circle")"></i>
+        @Model.StabilityMessage
+    </div>
+
+    @if (Model.IsStable)
+    {
+        <div class="results-grid">
+
+            <div class="result-card">
+                <div class="result-header purple">
+                    <span class="result-symbol">ρ</span>
+                    <span class="result-name">Traffic Intensity</span>
+                </div>
+                <div class="result-body">
+                    <div class="formula-row"><span class="label">Formula</span><span class="formula">ρ = λ / μ</span></div>
+                    <div class="formula-row"><span class="label">Substitution</span><span class="formula">ρ = @Model.Lambda / @Model.Mu</span></div>
+                    <div class="formula-row result-row"><span class="label">Result</span><span class="value">ρ = @Model.Rho.ToString("F4")</span></div>
+                </div>
+            </div>
+
+            <div class="result-card">
+                <div class="result-header purple">
+                    <span class="result-symbol">P₀</span>
+                    <span class="result-name">Idle Time</span>
+                </div>
+                <div class="result-body">
+                    <div class="formula-row">
+                        <span class="label">Formula</span>
+                        <span class="formula">P₀ = 1 − ρ</span>
+                    </div>
+                    <div class="formula-row">
+                        <span class="label">Substitution</span>
+                        <span class="formula">P₀ = 1 − @Model.Rho.ToString("F4")</span>
+                    </div>
+                    <div class="formula-row result-row">
+                        <span class="label">Result</span>
+                        <span class="value">P₀ = @Model.P0.ToString("F4")</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-card">
+                <div class="result-header purple">
+                    <span class="result-symbol">Lq</span>
+                    <span class="result-name">Avg Customers in Queue (P-K)</span>
+                </div>
+                <div class="result-body">
+                    <div class="formula-row"><span class="label">Formula</span><span class="formula">Lq = (λ²σ² + ρ²) / 2(1-ρ)</span></div>
+                    <div class="formula-row"><span class="label">Substitution</span><span class="formula">Lq = (@Model.Lambda² × @Model.SigmaSquared + @Model.Rho.ToString("F4")²) / 2(1 - @Model.Rho.ToString("F4"))</span></div>
+                    <div class="formula-row result-row"><span class="label">Result</span><span class="value">Lq = @Model.Lq.ToString("F4")</span></div>
+                </div>
+            </div>
+
+            <div class="result-card">
+                <div class="result-header purple">
+                    <span class="result-symbol">Wq</span>
+                    <span class="result-name">Avg Wait Time in Queue</span>
+                </div>
+                <div class="result-body">
+                    <div class="formula-row"><span class="label">Formula</span><span class="formula">Wq = Lq / λ</span></div>
+                    <div class="formula-row"><span class="label">Substitution</span><span class="formula">Wq = @Model.Lq.ToString("F4") / @Model.Lambda</span></div>
+                    <div class="formula-row result-row"><span class="label">Result</span><span class="value">Wq = @Model.Wq.ToString("F4")</span></div>
+                </div>
+            </div>
+
+            <div class="result-card">
+                <div class="result-header purple">
+                    <span class="result-symbol">W</span>
+                    <span class="result-name">Avg Wait Time in System</span>
+                </div>
+                <div class="result-body">
+                    <div class="formula-row"><span class="label">Formula</span><span class="formula">W = Wq + 1/μ</span></div>
+                    <div class="formula-row"><span class="label">Substitution</span><span class="formula">W = @Model.Wq.ToString("F4") + 1/@Model.Mu</span></div>
+                    <div class="formula-row result-row"><span class="label">Result</span><span class="value">W = @Model.W.ToString("F4")</span></div>
+                </div>
+            </div>
+
+            <div class="result-card">
+                <div class="result-header purple">
+                    <span class="result-symbol">L</span>
+                    <span class="result-name">Avg Customers in System</span>
+                </div>
+                <div class="result-body">
+                    <div class="formula-row"><span class="label">Formula</span><span class="formula">L = λ × W</span></div>
+                    <div class="formula-row"><span class="label">Substitution</span><span class="formula">L = @Model.Lambda × @Model.W.ToString("F4")</span></div>
+                    <div class="formula-row result-row"><span class="label">Result</span><span class="value">L = @Model.L.ToString("F4")</span></div>
+                </div>
+            </div>
+
+        </div>
+    }
+
+    <div class="action-buttons">
+        <a asp-action="MG1" class="btn-back"><i class="fas fa-arrow-left"></i> Calculate Again</a>
+        <a asp-controller="Home" asp-action="Index" class="btn-home"><i class="fas fa-home"></i> Home</a>
+    </div>
+</div>

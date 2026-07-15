@@ -1,0 +1,45 @@
+﻿@model ZelburySimulator.Models.MM2SimInputModel
+@{
+    ViewData["Title"] = "M/M/2 Simulation";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="sim-page">
+    <div class="page-header">
+        <div class="page-header-icon teal">
+            <i class="fas fa-users-cog"></i>
+        </div>
+        <div>
+            <h1>M/M/2 Simulation</h1>
+            <p>Poisson Arrivals · Exponential Service · Two Parallel Servers</p>
+        </div>
+    </div>
+    <div class="form-card">
+        <h3 class="form-title"><i class="fas fa-sliders-h"></i> Parameters</h3>
+        <form asp-action="MM2Sim" method="post">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label"><span class="greek">λ</span> Arrival Rate</label>
+                    <input asp-for="Lambda" type="number" step="0.01" min="0.01" class="form-input" placeholder="e.g. 2.65" required />
+                    <span class="form-hint">Mean arrivals per minute</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label"><span class="greek">μ</span> Service Rate (per server)</label>
+                    <input asp-for="Mu" type="number" step="0.01" min="0.01" class="form-input" placeholder="e.g. 4.50" required />
+                    <span class="form-hint">Mean service completions per minute, per server</span>
+                </div>
+                <div class="form-group full-width">
+                    <label class="form-label"><i class="fas fa-users"></i> Number of Customers</label>
+                    <input asp-for="NumCustomers" type="number" step="1" min="2" max="50" class="form-input" placeholder="e.g. 8" required />
+                    <span class="form-hint">How many customers to simulate (2–50)</span>
+                </div>
+            </div>
+            <div class="formula-preview">
+                <i class="fas fa-info-circle"></i>
+                <b>Exponential random:</b> −(1/λ) · ln(U) &nbsp;|&nbsp; Service: −(1/μ) · ln(U) &nbsp;|&nbsp; 2 servers, joins whichever frees up first
+            </div>
+            <button type="submit" class="btn-submit teal">
+                <i class="fas fa-play"></i> Run Simulation
+            </button>
+        </form>
+    </div>
+</div>

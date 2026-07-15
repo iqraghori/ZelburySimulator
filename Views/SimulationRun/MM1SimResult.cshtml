@@ -1,0 +1,180 @@
+﻿@model ZelburySimulator.Models.MM1SimResultModel
+@{
+    ViewData["Title"] = "M/M/1 Simulation Results";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="sim-page">
+    <div class="page-header">
+        <div class="page-header-icon teal">
+            <i class="fas fa-poll-h"></i>
+        </div>
+        <div>
+            <h1>M/M/1 Simulation Results</h1>
+            <p>λ = @Model.Lambda &nbsp;|&nbsp; μ = @Model.Mu &nbsp;|&nbsp; @Model.Rows.Count customers</p>
+        </div>
+    </div>
+
+    <!-- Performance Measures -->
+    <h3 style="margin: 1.5rem 0 0.75rem; font-size:16px; font-weight:500;">Performance Measures</h3>
+    <div class="results-grid" style="grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); margin-bottom:2rem;">
+        <div class="result-card">
+            <div class="result-header teal"><span class="result-symbol" style="font-size:13px;">Avg IA</span><span class="result-name">Avg Inter-Arrival</span></div>
+            <div class="result-body"><div class="formula-row result-row"><span class="value">@Model.AvgInterArrivalTime.ToString("F4") min</span></div></div>
+        </div>
+        <div class="result-card">
+            <div class="result-header teal"><span class="result-symbol" style="font-size:13px;">Avg S</span><span class="result-name">Avg Service Time</span></div>
+            <div class="result-body"><div class="formula-row result-row"><span class="value">@Model.AvgServiceTime.ToString("F4") min</span></div></div>
+        </div>
+        <div class="result-card">
+            <div class="result-header teal"><span class="result-symbol" style="font-size:13px;">Avg W</span><span class="result-name">Avg Wait Time</span></div>
+            <div class="result-body"><div class="formula-row result-row"><span class="value">@Model.AvgWaitTime.ToString("F4") min</span></div></div>
+        </div>
+        <div class="result-card">
+            <div class="result-header teal"><span class="result-symbol" style="font-size:13px;">Avg R</span><span class="result-name">Avg Response Time</span></div>
+            <div class="result-body"><div class="formula-row result-row"><span class="value">@Model.AvgResponseTime.ToString("F4") min</span></div></div>
+        </div>
+        <div class="result-card">
+            <div class="result-header teal"><span class="result-symbol" style="font-size:13px;">Avg TA</span><span class="result-name">Avg Turnaround</span></div>
+            <div class="result-body"><div class="formula-row result-row"><span class="value">@Model.AvgTurnAroundTime.ToString("F4") min</span></div></div>
+        </div>
+        <div class="result-card">
+            <div class="result-header teal"><span class="result-symbol" style="font-size:13px;">ρ</span><span class="result-name">Server Utilization</span></div>
+            <div class="result-body"><div class="formula-row result-row"><span class="value">@((Model.ServerUtilization * 100).ToString("F2"))%</span></div></div>
+        </div>
+        <div class="result-card">
+            <div class="result-header teal"><span class="result-symbol" style="font-size:13px;">Pw</span><span class="result-name">Prob. of Waiting</span></div>
+            <div class="result-body"><div class="formula-row result-row"><span class="value">@Model.ProbWaiting.ToString("F4")</span></div></div>
+        </div>
+    </div>
+
+    <!-- Simulation Table -->
+    <h3 style="margin: 1.5rem 0 0.75rem; font-size:16px; font-weight:500;">Simulation Table</h3>
+    <div style="overflow-x:auto; margin-bottom:2rem;">
+        <table style="width:100%; border-collapse:collapse; font-size:13px;">
+            <thead>
+                <tr style="background:var(--color-background-secondary);">
+                    <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary); text-align:center;">S.No</th>
+                    <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary);">Cum. Prob</th>
+                    <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary);">Cum. Prob Lookup</th>
+                    <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary);">Min b/w Arrivals</th>
+                    <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary);">Inter-Arrival (Exp)</th>
+                    <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary);">Poisson Arrival</th>
+                    <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary);">Service (Exp)</th>
+                    <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary);">Start Time</th>
+                    <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary);">End Time</th>
+                    <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary);">Turnaround</th>
+                    <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary);">Wait Time</th>
+                    <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary);">Response Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.Rows)
+                {
+                    <tr style="@(row.SNo % 2 == 0 ? "background:var(--color-background-secondary);" : "")">
+                        <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary); text-align:center;">@row.SNo</td>
+                        <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@row.CumProb.ToString("F4")</td>
+                        <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@row.CumProbLookup.ToString("F4")</td>
+                        <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@row.NoOfMinBwArrivals</td>
+                        <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@row.InterArrivalExp.ToString("F4")</td>
+                        <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@row.RandomPoissonArrival.ToString("F4")</td>
+                        <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@row.RandomServiceExp.ToString("F4")</td>
+                        <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@row.StartTime.ToString("F4")</td>
+                        <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@row.EndTime.ToString("F4")</td>
+                        <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@row.TurnAroundTime.ToString("F4")</td>
+                        <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary); @(row.WaitTime > 0 ? "color:var(--color-text-warning); font-weight:500;" : "")">@row.WaitTime.ToString("F4")</td>
+                        <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@row.ResponseTime.ToString("F4")</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr style="background:var(--color-background-info); font-weight:500;">
+                    <td colspan="4" style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">Averages</td>
+                    <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@Model.AvgInterArrivalTime.ToString("F4")</td>
+                    <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);"></td>
+                    <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@Model.AvgServiceTime.ToString("F4")</td>
+                    <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);"></td>
+                    <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);"></td>
+                    <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@Model.AvgTurnAroundTime.ToString("F4")</td>
+                    <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@Model.AvgWaitTime.ToString("F4")</td>
+                    <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@Model.AvgResponseTime.ToString("F4")</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <!-- Gantt Chart -->
+    <h3 style="margin: 1.5rem 0 0.75rem; font-size:16px; font-weight:500;">Gantt Chart</h3>
+    <div style="overflow-x:auto; margin-bottom:2rem;">
+        <canvas id="ganttChart" height="80"></canvas>
+    </div>
+
+    <div class="action-buttons">
+        <a asp-action="MM1Sim" class="btn-back"><i class="fas fa-arrow-left"></i> Simulate Again</a>
+        <a asp-controller="SimulationRun" asp-action="Index" class="btn-home"><i class="fas fa-flask"></i> Simulation Home</a>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+    const starts = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.GanttStarts));
+    const durations = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.GanttDurations));
+    const labels = starts.map((_, i) => 'C' + (i + 1));
+    const colors = ['#0d9488','#7c3aed','#2563eb','#d97706','#dc2626','#059669','#9333ea','#0891b2',
+                    '#65a30d','#c2410c','#0369a1','#7e22ce','#15803d','#b45309','#be123c'];
+
+    const datasets = starts.map((s, i) => ({
+        label: 'C' + (i + 1),
+        data: [{ x: s, y: 0 }],
+        backgroundColor: colors[i % colors.length] + 'cc',
+        borderColor: colors[i % colors.length],
+        borderWidth: 1,
+        barThickness: 28,
+        base: s,
+        duration: durations[i]
+    }));
+
+    // Build horizontal bar data
+    const barData = starts.map((s, i) => ({
+        x: [s, s + durations[i]],
+        y: 'C' + (i + 1)
+    }));
+
+    new Chart(document.getElementById('ganttChart'), {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Service',
+                data: starts.map((s, i) => ({ x: [s, s + durations[i]], y: 'C' + (i + 1) })),
+                backgroundColor: labels.map((_, i) => colors[i % colors.length] + 'bb'),
+                borderColor: labels.map((_, i) => colors[i % colors.length]),
+                borderWidth: 1,
+                barThickness: 22
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label: ctx => {
+                            const d = ctx.raw.x;
+                            return ` Start: ${d[0].toFixed(2)}  End: ${d[1].toFixed(2)}  Duration: ${(d[1]-d[0]).toFixed(2)}`;
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    type: 'linear',
+                    title: { display: true, text: 'Time (minutes)' }
+                },
+                y: {
+                    title: { display: true, text: 'Customer' }
+                }
+            }
+        }
+    });
+</script>

@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Queueing Simulator</title>
+
+```
+<link rel="stylesheet" href="~/css/site.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+```
+
+</head>
+<body>
+
+```
+<div class="app-wrapper">
+
+    <!-- ───────── Sidebar ───────── -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fas fa-wave-square"></i>
+            </div>
+            <h2 class="sidebar-title">Queue<span>Sim</span></h2>
+        </div>
+
+        <ul class="sidebar-menu">
+
+            <!-- Home -->
+            <li>
+                <a asp-controller="Home" asp-action="Index"
+                   class="@(ViewData["ActivePage"]?.ToString() == "Home" ? "active" : "")">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+            </li>
+
+            <li class="menu-label">Models</li>
+
+            <!-- M/M/1 -->
+            <li>
+                <a asp-controller="Simulation" asp-action="MM1"
+                   class="@(ViewData["ActivePage"]?.ToString() == "MM1" ? "active" : "")">
+                    <i class="fas fa-server"></i>
+                    <span>M/M/1 Model</span>
+                    <span class="badge">Poisson</span>
+                </a>
+            </li>
+
+            <!-- M/G/1 -->
+            <li>
+                <a asp-controller="Simulation" asp-action="MG1"
+                   class="@(ViewData["ActivePage"]?.ToString() == "MG1" ? "active" : "")">
+                    <i class="fas fa-cogs"></i>
+                    <span>M/G/1 Model</span>
+                    <span class="badge">P-K</span>
+                </a>
+            </li>
+
+            <!-- G/G/1 -->
+            <li>
+                <a asp-controller="Simulation" asp-action="GG1"
+                   class="@(ViewData["ActivePage"]?.ToString() == "GG1" ? "active" : "")">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>G/G/1 Model</span>
+                    <span class="badge">General</span>
+                </a>
+            </li>
+
+            <!-- M/M/s -->
+            <li>
+                <a asp-controller="Simulation" asp-action="MMS"
+                   class="@(ViewData["ActivePage"]?.ToString() == "MMS" ? "active" : "")">
+                    <i class="fas fa-network-wired"></i>
+                    <span>M/M/s Model</span>
+                    <span class="badge">Multi</span>
+                </a>
+            </li>
+
+            <!-- M/G/s -->
+            <li>
+                <a asp-controller="Simulation" asp-action="MGS"
+                   class="@(ViewData["ActivePage"]?.ToString() == "MGS" ? "active" : "")">
+                    <i class="fas fa-layer-group"></i>
+                    <span>M/G/s Model</span>
+                    <span class="badge">Advanced</span>
+                </a>
+            </li>
+
+        </ul>
+
+        <div class="sidebar-footer">
+            <p>Queueing Theory Simulator</p>
+            <p>v1.0</p>
+        </div>
+    </nav>
+
+    <!-- ───────── Main Content ───────── -->
+    <main class="main-content">
+        @RenderBody()
+    </main>
+
+</div>
+```
+
+</body>
+</html>

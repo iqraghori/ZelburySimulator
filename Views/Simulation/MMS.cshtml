@@ -1,0 +1,69 @@
+@model ZelburySimulator.Models.MMSInputModel
+@{
+    ViewData["Title"] = "M/M/s Queue Simulation";
+    ViewData["ActivePage"] = "MMS";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="sim-page">
+    <div class="page-header">
+        <div class="page-header-icon purple">
+            <i class="fas fa-users"></i>
+        </div>
+        <div>
+            <h1>M/M/s Queue Model</h1>
+            <p>Poisson Arrivals · Exponential Service · Multiple Servers</p>
+        </div>
+    </div>
+    <div class="form-card">
+        <div class="form-title">
+            <i class="fas fa-keyboard"></i> Enter Parameters
+        </div>
+        <form asp-action="MMS" method="post">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label class="form-label"><span class="greek">λ</span> Arrival Rate</label>
+                    <div class="input-unit-row">
+                        <input asp-for="Lambda" type="number" step="0.01" class="form-input" placeholder="e.g. 4" required />
+                        <select asp-for="LambdaUnit" class="unit-select">
+                            <option value="sec">/ sec</option>
+                            <option value="min" selected>/ min</option>
+                            <option value="hr">/ hr</option>
+                        </select>
+                    </div>
+                    <span class="form-hint">Average arrivals per unit time</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label"><span class="greek">μ</span> Service Rate</label>
+                    <div class="input-unit-row">
+                        <input asp-for="Mu" type="number" step="0.01" class="form-input" placeholder="e.g. 3" required />
+                        <select asp-for="MuUnit" class="unit-select">
+                            <option value="sec">/ sec</option>
+                            <option value="min" selected>/ min</option>
+                            <option value="hr">/ hr</option>
+                        </select>
+                    </div>
+                    <span class="form-hint">Service capacity per server</span>
+                </div>
+
+                <div class="form-group full-width">
+                    <label class="form-label"><i class="fas fa-server"></i> Number of Servers (s)</label>
+                    <input asp-for="S" type="number" step="1" min="1" class="form-input" placeholder="e.g. 2" required />
+                    <span class="form-hint">Total parallel servers in the system</span>
+                </div>
+
+            </div>
+            <div class="formula-preview">
+                <i class="fas fa-info-circle"></i>
+                <b>Stability check:</b> ρ = λ / (s × μ) must be &lt; 1 for steady state.
+            </div>
+            <div class="action-buttons">
+                <button type="submit" class="btn-submit purple">
+                    <i class="fas fa-calculator"></i> Calculate M/M/s
+                </button>
+                <a href="/" class="btn-back">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

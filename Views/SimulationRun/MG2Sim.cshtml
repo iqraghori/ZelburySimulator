@@ -1,0 +1,83 @@
+﻿@model ZelburySimulator.Models.MG2SimInputModel
+@{
+    ViewData["Title"] = "M/G/2 Simulation";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="sim-page">
+    <div class="page-header">
+        <div class="page-header-icon teal">
+            <i class="fas fa-layer-group"></i>
+        </div>
+        <div>
+            <h1>M/G/2 Simulation</h1>
+            <p>Poisson Arrivals · General Service Distribution · Two Parallel Servers</p>
+        </div>
+    </div>
+    <div class="form-card">
+        <h3 class="form-title"><i class="fas fa-sliders-h"></i> Parameters</h3>
+        <form asp-action="MG2Sim" method="post">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label"><span class="greek">λ</span> Arrival Rate</label>
+                    <input asp-for="Lambda" type="number" step="0.01" min="0.01" class="form-input" placeholder="e.g. 2.65" required />
+                    <span class="form-hint">Mean arrivals per minute</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-chart-area"></i> Service Distribution</label>
+                    <select asp-for="ServiceDistType" class="form-input" id="serviceDistType">
+                        <option value="exponential">Exponential</option>
+                        <option value="normal" selected>Normal</option>
+                        <option value="uniform">Uniform</option>
+                    </select>
+                    <span class="form-hint">Shape of the service-time distribution</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" id="p1Label">Mean Service Time</label>
+                    <input asp-for="ServiceP1" type="number" step="0.01" class="form-input" placeholder="e.g. 0.20" required />
+                    <span class="form-hint" id="p1Hint">Normal: mean · Uniform: min (a) · Exponential: rate (μ)</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" id="p2Label">Std. Deviation</label>
+                    <input asp-for="ServiceP2" type="number" step="0.01" class="form-input" placeholder="e.g. 0.05" />
+                    <span class="form-hint" id="p2Hint">Normal: std dev · Uniform: max (b) · Exponential: unused</span>
+                </div>
+                <div class="form-group full-width">
+                    <label class="form-label"><i class="fas fa-users"></i> Number of Customers</label>
+                    <input asp-for="NumCustomers" type="number" step="1" min="2" max="50" class="form-input" placeholder="e.g. 8" required />
+                    <span class="form-hint">How many customers to simulate (2–50)</span>
+                </div>
+            </div>
+            <div class="formula-preview">
+                <i class="fas fa-info-circle"></i>
+                <b>Arrivals:</b> −(1/λ) · ln(U) &nbsp;|&nbsp; <b>Service:</b> drawn from chosen distribution &nbsp;|&nbsp; 2 servers, joins whichever frees up first
+            </div>
+            <button type="submit" class="btn-submit teal">
+                <i class="fas fa-play"></i> Run Simulation
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const distSelect = document.getElementById('serviceDistType');
+    const p1Label = document.getElementById('p1Label');
+    const p2Label = document.getElementById('p2Label');
+    const p1Hint = document.getElementById('p1Hint');
+    const p2Hint = document.getElementById('p2Hint');
+
+    function updateLabels() {
+        const v = distSelect.value;
+        if (v === 'normal') {
+            p1Label.textContent = 'Mean Service Time';
+            p2Label.textContent = 'Std. Deviation';
+        } else if (v === 'uniform') {
+            p1Label.textContent = 'Min Time (a)';
+            p2Label.textContent = 'Max Time (b)';
+        } else {
+            p1Label.textContent = 'Service Rate (μ)';
+            p2Label.textContent = 'Unused';
+        }
+    }
+    distSelect.addEventListener('change', updateLabels);
+    updateLabels();
+</script>
