@@ -62,6 +62,16 @@ namespace ZelburySimulator.Services
                         nativeVariance = Math.Pow(b - a, 2) / 12.0;
                         break;
                     }
+                case "gamma":
+                    {
+                        // p1 = shape (k), p2 = scale (theta). mean = k*theta, variance = k*theta^2
+                        double shape = p1;
+                        double scale = p2;
+                        double mean = shape * scale;
+                        nativeRate = mean > 0 ? 1.0 / mean : 0;
+                        nativeVariance = shape * scale * scale;
+                        break;
+                    }
                 case "exponential":
                 default:
                     {
@@ -74,6 +84,42 @@ namespace ZelburySimulator.Services
             double ratePerMin = ToPerMinuteRate(nativeRate, unit);
             double varianceMin2 = VarianceToMin2(nativeVariance, unit);
             return (ratePerMin, varianceMin2);
+        }
+
+        /// <summary>
+        /// Draws one random variate from the chosen distribution, for use in
+        /// discrete-event (row-by-row) simulations. Matches the course's
+        /// random-number-generation formulas exactly:
+        ///   Exponential: -mean · ln(Ran#)              (mean = 1/rate, p1 = rate)
+        ///   Normal:      mu + sigma·sqrt(-2ln(Ran#))·cos(2*pi*Ran#)   (Box-Muller; p1=mean, p2=std)
+        ///   Uniform:     a + (b-a)·Ran#                 (p1 = a, p2 = b)
+        /// </summary>
+        public static double Sample(string? distType, double p1, double p2, Random rng)
+        {
+            switch ((distType ?? "exponential").Trim().ToLowerInvariant())
+            {
+                case "normal":
+                    {
+                        double u1 = rng.NextDouble();
+                        double u2 = rng.NextDouble();
+                        double z = Math.Sqrt(-2.0 * Math.Log(u1 == 0 ? 1e-10 : u1)) * Math.Cos(2.0 * Math.PI * u2);
+                        double value = p1 + p2 * z;
+                        return value > 0.001 ? value : 0.001; // avoid zero/negative times
+                    }
+                case "uniform":
+                    {
+                        double a = p1, b = p2;
+                        double u = rng.NextDouble();
+                        return a + (b - a) * u;
+                    }
+                case "exponential":
+                default:
+                    {
+                        double mean = p1 > 0 ? 1.0 / p1 : 1.0;
+                        double u = rng.NextDouble();
+                        return -mean * Math.Log(u == 0 ? 1e-10 : u);
+                    }
+            }
         }
     }
 }

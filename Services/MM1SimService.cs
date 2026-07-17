@@ -4,87 +4,73 @@ namespace ZelburySimulator.Services
 {
     public static class MM1SimService
     {
-        public static MM1SimResultModel Run(double lambda, double mu, int n)
+        public static MM1SimResultModel Run(double lambda, double mu)
         {
             var rng = new Random();
-            double meanInterArrival = 1.0 / lambda;
             double meanService = 1.0 / mu;
 
-            // Build Poisson cumulative probability table
-            // P(X=k) = e^-lambda * lambda^k / k!
-            var cumProbs = new List<double>();
-            double cumSum = 0;
-            for (int k = 0; k <= n + 5; k++)
-            {
-                double pk = Math.Exp(-lambda) * Math.Pow(lambda, k) / Factorial(k);
-                cumSum += pk;
-                cumProbs.Add(Math.Min(cumSum, 1.0));
-            }
+            // Poisson cumulative-probability table for the arrival lookup (per teacher's
+            // method): keep adding rows (k = 0, 1, 2, ...) until the cumulative probability
+            // reaches 1. The number of rows in that table is the number of customers.
+            var cumProbs = PoissonHelper.BuildCumulativeTableUntilOne(lambda);
+            int n = cumProbs.Count;
 
             var rows = new List<MM1SimRow>();
-            double clock = 0;
             double serverFreeAt = 0;
+            double arrivalClock = 0;
             double totalBusy = 0;
+            double ganttChainEnd = 0; // running end-of-previous-block, for a continuous Gantt bar
 
             for (int i = 0; i < n; i++)
             {
-                // Exponential inter-arrival: -meanInterArrival * ln(U)
+                // ── Arrival: whole-minute gap looked up against the Poisson CDF table ──
                 double u1 = rng.NextDouble();
-                double interArrExp = -meanInterArrival * Math.Log(u1 == 0 ? 1e-10 : u1);
+                int interArrival = i == 0 ? 0 : PoissonHelper.Lookup(u1, cumProbs);
+                arrivalClock += interArrival;
+                double arrival = arrivalClock;
 
-                // Poisson arrival number via cumulative lookup
+                double cumProbShown = i < cumProbs.Count ? cumProbs[i] : 1.0;
+                double cumProbLookupShown = i == 0 ? 0 : (i - 1 < cumProbs.Count ? cumProbs[i - 1] : 1.0);
+
+                // ── Service: exponential, rounded to the nearest whole minute ──
                 double u2 = rng.NextDouble();
-                int poissonK = 0;
-                double prevCum = 0;
-                for (int k = 0; k < cumProbs.Count; k++)
-                {
-                    if (u2 >= prevCum && u2 < cumProbs[k]) { poissonK = k; break; }
-                    prevCum = cumProbs[k];
-                }
+                double rawService = -meanService * Math.Log(u2 == 0 ? 1e-10 : u2);
+                double serviceTime = Math.Max(1, Math.Round(rawService, MidpointRounding.AwayFromZero));
 
-                // Exponential service time: -meanService * ln(U)
-                double u3 = rng.NextDouble();
-                double serviceExp = -meanService * Math.Log(u3 == 0 ? 1e-10 : u3);
-
-                // Arrival clock
-                if (i == 0)
-                    clock = 0;
-                else
-                    clock += interArrExp;
-
-                double arrival = clock;
                 double startTime = Math.Max(arrival, serverFreeAt);
-                double endTime = startTime + serviceExp;
+                double endTime = startTime + serviceTime;
                 double waitTime = startTime - arrival;
                 double turnAround = endTime - arrival;
-                double responseTime = waitTime;
 
-                totalBusy += serviceExp;
+                totalBusy += serviceTime;
                 serverFreeAt = endTime;
+
+                // Continuous Gantt bar: this block runs from the end of the previous
+                // block straight through to this customer's departure — no gaps.
+                double ganttStart = ganttChainEnd;
+                ganttChainEnd = endTime;
 
                 rows.Add(new MM1SimRow
                 {
                     SNo = i + 1,
-                    CumProb = i < cumProbs.Count ? cumProbs[i] : 1.0,
-                    CumProbLookup = i == 0 ? 0 : (i - 1 < cumProbs.Count ? cumProbs[i - 1] : 1.0),
+                    CumProb = cumProbShown,
+                    CumProbLookup = cumProbLookupShown,
                     NoOfMinBwArrivals = i,
-                    InterArrivalExp = i == 0 ? 0 : interArrExp,
+                    InterArrivalExp = interArrival,
                     RandomPoissonArrival = arrival,
-                    RandomServiceExp = serviceExp,
+                    RandomServiceExp = serviceTime,
                     StartTime = startTime,
                     EndTime = endTime,
                     TurnAroundTime = turnAround,
                     WaitTime = waitTime,
-                    ResponseTime = responseTime
+                    ResponseTime = waitTime,
+                    GanttStart = ganttStart,
+                    GanttDuration = ganttChainEnd - ganttStart
                 });
             }
 
             double totalTime = rows.Last().EndTime;
             int waitingCount = rows.Count(r => r.WaitTime > 0);
-
-            // Gantt: starts are end times of each customer (timeline markers)
-            var ganttStarts = rows.Select(r => r.StartTime).ToList();
-            var ganttDurations = rows.Select(r => r.RandomServiceExp).ToList();
 
             return new MM1SimResultModel
             {
@@ -98,16 +84,9 @@ namespace ZelburySimulator.Services
                 AvgResponseTime = rows.Average(r => r.ResponseTime),
                 ServerUtilization = totalBusy / totalTime,
                 ProbWaiting = (double)waitingCount / n,
-                GanttStarts = ganttStarts,
-                GanttDurations = ganttDurations
+                GanttStarts = rows.Select(r => r.GanttStart).ToList(),
+                GanttDurations = rows.Select(r => r.GanttDuration).ToList()
             };
-        }
-
-        private static double Factorial(int n)
-        {
-            double f = 1;
-            for (int i = 2; i <= n; i++) f *= i;
-            return f;
         }
     }
 }

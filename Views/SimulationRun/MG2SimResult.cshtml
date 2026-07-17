@@ -60,9 +60,11 @@
             <thead>
                 <tr style="background:var(--color-background-secondary);">
                     <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary); text-align:center;">S.No</th>
-                    <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary);">Inter-Arrival (Exp)</th>
+                    <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary);">Cum. Prob</th>
+                    <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary);">Cum. Prob Lookup</th>
+                    <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary);">Inter-Arrival (Poisson, min)</th>
                     <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary);">Arrival Time</th>
-                    <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary);">Service Time</th>
+                    <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary);">Service Time (rounded)</th>
                     <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary); text-align:center;">Server</th>
                     <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary);">Start Time</th>
                     <th style="padding:8px 10px; border:0.5px solid var(--color-border-tertiary);">End Time</th>
@@ -76,6 +78,8 @@
                 {
                     <tr style="@(row.SNo % 2 == 0 ? "background:var(--color-background-secondary);" : "")">
                         <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary); text-align:center;">@row.SNo</td>
+                        <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@row.CumProb.ToString("F4")</td>
+                        <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@row.CumProbLookup.ToString("F4")</td>
                         <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@row.InterArrivalExp.ToString("F4")</td>
                         <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@row.ArrivalTime.ToString("F4")</td>
                         <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@row.ServiceTime.ToString("F4")</td>
@@ -90,7 +94,7 @@
             </tbody>
             <tfoot>
                 <tr style="background:var(--color-background-info); font-weight:500;">
-                    <td colspan="3" style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">Averages</td>
+                    <td colspan="5" style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">Averages</td>
                     <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);">@Model.AvgServiceTime.ToString("F4")</td>
                     <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);"></td>
                     <td style="padding:7px 10px; border:0.5px solid var(--color-border-tertiary);"></td>

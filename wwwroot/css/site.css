@@ -179,10 +179,16 @@ body {
 .card-blue  { border-color: #bfdbfe; }
 .card-purple{ border-color: #ddd6fe; }
 .card-teal  { border-color: #99f6e4; }
+.card-orange{ border-color: #fed7aa; }
+.card-red   { border-color: #fecaca; }
+.card-green { border-color: #bbf7d0; }
 
 .card-blue:hover  { border-color: #3b82f6; }
 .card-purple:hover{ border-color: #8b5cf6; }
 .card-teal:hover  { border-color: #14b8a6; }
+.card-orange:hover{ border-color: #f97316; }
+.card-red:hover   { border-color: #ef4444; }
+.card-green:hover { border-color: #22c55e; }
 
 .card-icon {
     width: 52px; height: 52px;
@@ -195,6 +201,9 @@ body {
 .card-blue  .card-icon { background: #eff6ff; color: #3b82f6; }
 .card-purple .card-icon { background: #f5f3ff; color: #8b5cf6; }
 .card-teal  .card-icon { background: #f0fdfa; color: #14b8a6; }
+.card-orange .card-icon { background: #fff7ed; color: #f97316; }
+.card-red   .card-icon { background: #fef2f2; color: #ef4444; }
+.card-green .card-icon { background: #f0fdf4; color: #22c55e; }
 
 .model-card h3 {
     font-size: 19px;
@@ -259,6 +268,9 @@ body {
 .card-blue   .btn-card { background: #3b82f6; color: white; }
 .card-purple .btn-card { background: #8b5cf6; color: white; }
 .card-teal   .btn-card { background: #14b8a6; color: white; }
+.card-orange .btn-card { background: #f97316; color: white; }
+.card-red    .btn-card { background: #ef4444; color: white; }
+.card-green  .btn-card { background: #22c55e; color: white; }
 
 .btn-card:hover { opacity: 0.88; transform: scale(1.02); }
 
@@ -315,6 +327,9 @@ body {
 .page-header-icon.blue   { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
 .page-header-icon.purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
 .page-header-icon.teal   { background: linear-gradient(135deg, #14b8a6, #0f766e); }
+.page-header-icon.orange { background: linear-gradient(135deg, #f97316, #c2410c); }
+.page-header-icon.red    { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+.page-header-icon.green  { background: linear-gradient(135deg, #22c55e, #15803d); }
 
 .page-header h1 {
     font-size: 26px;
@@ -417,6 +432,9 @@ body {
 .btn-submit.blue   { background: #3b82f6; }
 .btn-submit.purple { background: #8b5cf6; }
 .btn-submit.teal   { background: #14b8a6; }
+.btn-submit.orange { background: #f97316; }
+.btn-submit.red    { background: #ef4444; }
+.btn-submit.green  { background: #22c55e; }
 .btn-submit:hover  { opacity: 0.88; transform: translateY(-1px); }
 
 /* ── Stability Banner ─────────────────────────────── */

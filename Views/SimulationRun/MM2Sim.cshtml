@@ -27,15 +27,12 @@
                     <input asp-for="Mu" type="number" step="0.01" min="0.01" class="form-input" placeholder="e.g. 4.50" required />
                     <span class="form-hint">Mean service completions per minute, per server</span>
                 </div>
-                <div class="form-group full-width">
-                    <label class="form-label"><i class="fas fa-users"></i> Number of Customers</label>
-                    <input asp-for="NumCustomers" type="number" step="1" min="2" max="50" class="form-input" placeholder="e.g. 8" required />
-                    <span class="form-hint">How many customers to simulate (2–50)</span>
-                </div>
             </div>
             <div class="formula-preview">
                 <i class="fas fa-info-circle"></i>
-                <b>Exponential random:</b> −(1/λ) · ln(U) &nbsp;|&nbsp; Service: −(1/μ) · ln(U) &nbsp;|&nbsp; 2 servers, joins whichever frees up first
+                <b>Arrivals:</b> Poisson cumulative-probability lookup (whole minutes) &nbsp;|&nbsp; <b>Service:</b> −(1/μ)·ln(U), rounded &nbsp;|&nbsp; 2 servers, joins whichever frees up first
+                <br />
+                <b>Number of customers:</b> not entered — the Poisson cumulative-probability table is built row by row (k = 0, 1, 2, …) until it reaches 1, and that many rows are simulated.
             </div>
             <button type="submit" class="btn-submit teal">
                 <i class="fas fa-play"></i> Run Simulation

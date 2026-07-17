@@ -4,7 +4,6 @@ namespace ZelburySimulator.Models
     {
         public double Lambda { get; set; } = 2.65;
         public double Mu { get; set; } = 7.45;
-        public int NumCustomers { get; set; } = 8;
     }
 
     public class MM1SimRow
@@ -21,6 +20,8 @@ namespace ZelburySimulator.Models
         public double TurnAroundTime { get; set; }
         public double WaitTime { get; set; }
         public double ResponseTime { get; set; }
+        public double GanttStart { get; set; }
+        public double GanttDuration { get; set; }
     }
 
     public class MM1SimResultModel

@@ -89,6 +89,16 @@
                 </a>
             </li>
 
+            <!-- G/G/s -->
+            <li>
+                <a asp-controller="Simulation" asp-action="GGS"
+                   class="@(ViewData["ActivePage"]?.ToString() == "GGS" ? "active" : "")">
+                    <i class="fas fa-random"></i>
+                    <span>G/G/s Model</span>
+                    <span class="badge">Advanced</span>
+                </a>
+            </li>
+
         </ul>
 
         <div class="sidebar-footer">

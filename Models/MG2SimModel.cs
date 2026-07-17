@@ -12,13 +12,13 @@ namespace ZelburySimulator.Models
 
         // unused (exponential) | normal -> std dev | uniform -> max time (b)
         public double ServiceP2 { get; set; } = 0.05;
-
-        public int NumCustomers { get; set; } = 8;
     }
 
     public class MG2SimRow
     {
         public int SNo { get; set; }
+        public double CumProb { get; set; }
+        public double CumProbLookup { get; set; }
         public double InterArrivalExp { get; set; }
         public double ArrivalTime { get; set; }
         public double ServiceTime { get; set; }
@@ -28,6 +28,8 @@ namespace ZelburySimulator.Models
         public double TurnAroundTime { get; set; }
         public double WaitTime { get; set; }
         public double ResponseTime { get; set; }
+        public double GanttStart { get; set; }
+        public double GanttDuration { get; set; }
     }
 
     public class MG2SimResultModel

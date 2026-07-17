@@ -63,6 +63,31 @@
             </a>
         </div>
 
+        <div class="model-card card-purple">
+            <div class="card-icon">
+                <i class="fas fa-cogs"></i>
+            </div>
+            <h3>M/G/1 Simulation</h3>
+            <p class="card-desc">
+                Single-server simulation with Poisson arrivals and a
+                General service-time distribution (Exponential, Normal, or Uniform).
+            </p>
+            <ul class="card-features">
+                <li><i class="fas fa-check"></i> Exponential inter-arrival times</li>
+                <li><i class="fas fa-check"></i> Choice of service distribution</li>
+                <li><i class="fas fa-check"></i> Wait, turnaround, response times</li>
+                <li><i class="fas fa-check"></i> Gantt chart output</li>
+            </ul>
+            <div class="card-inputs">
+                <span class="input-tag">lambda Arrival Rate</span>
+                <span class="input-tag">Service Distribution</span>
+                <span class="input-tag">n Customers</span>
+            </div>
+            <a asp-controller="SimulationRun" asp-action="MG1Sim" class="btn-card">
+                Run Simulation <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
         <div class="model-card card-red">
             <div class="card-icon">
                 <i class="fas fa-layer-group"></i>

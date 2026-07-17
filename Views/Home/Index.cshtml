@@ -6,7 +6,6 @@ Layout = "~/Views/Shared/_Layout.cshtml";
 
 <div class="home-page">
 
-```
 <!-- Hero Section -->
 <div class="hero">
     <div class="hero-icon">
@@ -152,6 +151,33 @@ Layout = "~/Views/Shared/_Layout.cshtml";
             Calculate M/G/s <i class="fas fa-arrow-right"></i>
         </a>
     </div>
+
+    <!-- G/G/s Card -->
+    <div class="model-card card-green">
+        <div class="card-icon">
+            <i class="fas fa-random"></i>
+        </div>
+        <h3>G/G/s Model</h3>
+        <p class="card-desc">
+            Fully General arrivals and service time with multiple servers.
+            Completes the multi-server set alongside M/M/s and M/G/s.
+        </p>
+        <ul class="card-features">
+            <li><i class="fas fa-check"></i> Arrival & Service Variance</li>
+            <li><i class="fas fa-check"></i> Multi-server approximation</li>
+            <li><i class="fas fa-check"></i> Avg Queue Length (Lq)</li>
+            <li><i class="fas fa-check"></i> Avg Waiting Time (Wq)</li>
+        </ul>
+        <div class="card-inputs">
+            <span class="input-tag">λ Arrival Rate</span>
+            <span class="input-tag">μ Service Rate</span>
+            <span class="input-tag">σa² / σs² Variance</span>
+            <span class="input-tag">s Servers</span>
+        </div>
+        <a asp-controller="Simulation" asp-action="GGS" class="btn-card">
+            Calculate G/G/s <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
 <!-- M/M/1 Simulation Card -->
     <div class="model-card card-teal">
         <div class="card-icon">
@@ -204,6 +230,32 @@ Layout = "~/Views/Shared/_Layout.cshtml";
         </a>
     </div>
 
+    <!-- M/G/1 Simulation Card -->
+    <div class="model-card card-purple">
+        <div class="card-icon">
+            <i class="fas fa-cogs"></i>
+        </div>
+        <h3>M/G/1 Simulation</h3>
+        <p class="card-desc">
+            Discrete-event simulation of a single-server queue with a
+            General service-time distribution (Exponential, Normal, or Uniform).
+        </p>
+        <ul class="card-features">
+            <li><i class="fas fa-check"></i> Exponential inter-arrival times</li>
+            <li><i class="fas fa-check"></i> Choice of service distribution</li>
+            <li><i class="fas fa-check"></i> Wait, turnaround, response times</li>
+            <li><i class="fas fa-check"></i> Gantt chart output</li>
+        </ul>
+        <div class="card-inputs">
+            <span class="input-tag">λ Arrival Rate</span>
+            <span class="input-tag">Service Distribution</span>
+            <span class="input-tag">n Customers</span>
+        </div>
+        <a asp-controller="SimulationRun" asp-action="MG1Sim" class="btn-card">
+            Run Simulation <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+
     <!-- M/G/2 Simulation Card -->
     <div class="model-card card-red">
         <div class="card-icon">
@@ -229,27 +281,5 @@ Layout = "~/Views/Shared/_Layout.cshtml";
             Run Simulation <i class="fas fa-arrow-right"></i>
         </a>
     </div>
-
-</div>
-
-<!-- Info Section -->
-<div class="info-section">
-    <div class="info-card">
-        <i class="fas fa-lightbulb"></i>
-        <h4>Little's Law</h4>
-        <p>L = λ × W &nbsp;|&nbsp; Lq = λ × Wq</p>
-    </div>
-    <div class="info-card">
-        <i class="fas fa-exclamation-triangle"></i>
-        <h4>Stability Condition</h4>
-        <p>ρ = λ/μ must be less than 1</p>
-    </div>
-    <div class="info-card">
-        <i class="fas fa-calculator"></i>
-        <h4>Full Formula Breakdown</h4>
-        <p>Every result shows formula, substitution and answer</p>
-    </div>
-</div>
-```
 
 </div>

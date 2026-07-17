@@ -1,0 +1,201 @@
+@model ZelburySimulator.Models.GGSResultModel
+@{
+    ViewData["Title"] = "G/G/s Results";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="sim-page">
+    <div class="page-header">
+        <div class="page-header-icon green">
+            <i class="fas fa-poll-h"></i>
+        </div>
+        <div>
+            <h1>G/G/s Results</h1>
+            <p>λ = @Model.Lambda.ToString("F4") / @Model.TimeUnit &nbsp;|&nbsp; μ = @Model.Mu.ToString("F4") / @Model.TimeUnit &nbsp;|&nbsp; s = @Model.S &nbsp;|&nbsp; σa² = @Model.SigmaA2.ToString("F4") (@Model.ArrivalDistType) &nbsp;|&nbsp; σs² = @Model.SigmaS2.ToString("F4") (@Model.ServiceDistType)</p>
+        </div>
+    </div>
+
+    <div class="stability-banner @(Model.IsStable ? "stable" : "unstable")">
+        <i class="fas @(Model.IsStable ? "fa-check-circle" : "fa-times-circle")"></i>
+        @(Model.IsStable ? Model.StabilityMessage : Model.ErrorMessage)
+    </div>
+
+    @if (Model.IsStable)
+    {
+        <div class="results-grid">
+
+            <!-- ρ -->
+            <div class="result-card">
+                <div class="result-header green">
+                    <span class="result-symbol">ρ</span>
+                    <span class="result-name">Service Utilization</span>
+                </div>
+                <div class="result-body">
+                    <div class="formula-row">
+                        <span class="label">Formula</span>
+                        <span class="formula">ρ = λ / (s · μ)</span>
+                    </div>
+                    <div class="formula-row">
+                        <span class="label">Substitution</span>
+                        <span class="formula">ρ = @Model.Lambda / (@Model.S × @Model.Mu)</span>
+                    </div>
+                    <div class="formula-row result-row">
+                        <span class="label">Result</span>
+                        <span class="value">ρ = @Model.Rho.ToString("F4")</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- P0 -->
+            <div class="result-card">
+                <div class="result-header green">
+                    <span class="result-symbol">P₀</span>
+                    <span class="result-name">Prob. System Empty</span>
+                </div>
+                <div class="result-body">
+                    <div class="formula-row">
+                        <span class="label">Formula</span>
+                        <span class="formula">P₀ = [Σ(a^n/n!) + a^c/(c!(1−ρ))]⁻¹</span>
+                    </div>
+                    <div class="formula-row result-row">
+                        <span class="label">Result</span>
+                        <span class="value">P₀ = @Model.P0.ToString("F4")</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ca² -->
+            <div class="result-card">
+                <div class="result-header green">
+                    <span class="result-symbol">Ca²</span>
+                    <span class="result-name">Squared CV (Arrivals)</span>
+                </div>
+                <div class="result-body">
+                    <div class="formula-row">
+                        <span class="label">Formula</span>
+                        <span class="formula">Ca² = σa² · λ²</span>
+                    </div>
+                    <div class="formula-row">
+                        <span class="label">Substitution</span>
+                        <span class="formula">Ca² = @Model.SigmaA2 × @(Math.Pow(Model.Lambda, 2).ToString("F4"))</span>
+                    </div>
+                    <div class="formula-row result-row">
+                        <span class="label">Result</span>
+                        <span class="value">Ca² = @Model.Ca2.ToString("F4")</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cs² -->
+            <div class="result-card">
+                <div class="result-header green">
+                    <span class="result-symbol">Cs²</span>
+                    <span class="result-name">Squared CV (Service)</span>
+                </div>
+                <div class="result-body">
+                    <div class="formula-row">
+                        <span class="label">Formula</span>
+                        <span class="formula">Cs² = σs² · μ²</span>
+                    </div>
+                    <div class="formula-row">
+                        <span class="label">Substitution</span>
+                        <span class="formula">Cs² = @Model.SigmaS2 × @(Math.Pow(Model.Mu, 2).ToString("F4"))</span>
+                    </div>
+                    <div class="formula-row result-row">
+                        <span class="label">Result</span>
+                        <span class="value">Cs² = @Model.Cs2.ToString("F4")</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lq -->
+            <div class="result-card">
+                <div class="result-header green">
+                    <span class="result-symbol">Lq</span>
+                    <span class="result-name">Avg Customers in Queue</span>
+                </div>
+                <div class="result-body">
+                    <div class="formula-row">
+                        <span class="label">Formula</span>
+                        <span class="formula">Lq = λ · Wq</span>
+                    </div>
+                    <div class="formula-row result-row">
+                        <span class="label">Result</span>
+                        <span class="value">Lq = @Model.Lq.ToString("F4")</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wq -->
+            <div class="result-card">
+                <div class="result-header green">
+                    <span class="result-symbol">Wq</span>
+                    <span class="result-name">Avg Wait in Queue</span>
+                </div>
+                <div class="result-body">
+                    <div class="formula-row">
+                        <span class="label">Formula</span>
+                        <span class="formula">Wq = ((Ca²+Cs²)/2) · (Lq<sub>mmc</sub>/λ)</span>
+                    </div>
+                    <div class="formula-row result-row">
+                        <span class="label">Result</span>
+                        <span class="value">Wq = @Model.Wq.ToString("F4") @Model.TimeUnit</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- W -->
+            <div class="result-card">
+                <div class="result-header green">
+                    <span class="result-symbol">W</span>
+                    <span class="result-name">Avg Time in System</span>
+                </div>
+                <div class="result-body">
+                    <div class="formula-row">
+                        <span class="label">Formula</span>
+                        <span class="formula">W = Wq + (1/μ)</span>
+                    </div>
+                    <div class="formula-row">
+                        <span class="label">Substitution</span>
+                        <span class="formula">W = @Model.Wq.ToString("F4") + @((1.0/Model.Mu).ToString("F4"))</span>
+                    </div>
+                    <div class="formula-row result-row">
+                        <span class="label">Result</span>
+                        <span class="value">W = @Model.W.ToString("F4") @Model.TimeUnit</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- L -->
+            <div class="result-card">
+                <div class="result-header green">
+                    <span class="result-symbol">L</span>
+                    <span class="result-name">Avg Customers in System</span>
+                </div>
+                <div class="result-body">
+                    <div class="formula-row">
+                        <span class="label">Formula</span>
+                        <span class="formula">L = λ · W</span>
+                    </div>
+                    <div class="formula-row">
+                        <span class="label">Substitution</span>
+                        <span class="formula">L = @Model.Lambda × @Model.W.ToString("F4")</span>
+                    </div>
+                    <div class="formula-row result-row">
+                        <span class="label">Result</span>
+                        <span class="value">L = @Model.L.ToString("F4")</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    }
+
+    <div class="action-buttons">
+        <a href="/Simulation/GGS" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Calculate Again
+        </a>
+        <a asp-controller="Home" asp-action="Index" class="btn-home">
+            <i class="fas fa-home"></i> Home
+        </a>
+    </div>
+</div>

@@ -33,6 +33,7 @@
                         <option value="exponential" selected>Exponential</option>
                         <option value="normal">Normal</option>
                         <option value="uniform">Uniform</option>
+                        <option value="gamma">Gamma</option>
                     </select>
                 </div>
 
@@ -76,6 +77,18 @@
                     </div>
                 </div>
 
+                <div id="arrival-gamma" class="full-width grid-sub" style="display: none; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label class="form-label">Shape (k)</label>
+                        <input id="arrivalShape" type="number" step="0.01" min="0.01" class="form-input" placeholder="e.g. 2" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Scale (θ)</label>
+                        <input id="arrivalScale" type="number" step="0.01" min="0.01" class="form-input" placeholder="e.g. 0.1" />
+                        <span class="form-hint">Mean = k·θ &nbsp;|&nbsp; Variance = k·θ²</span>
+                    </div>
+                </div>
+
                 <input type="hidden" id="arrivalP1" name="ArrivalP1" value="0" />
                 <input type="hidden" id="arrivalP2" name="ArrivalP2" value="0" />
 
@@ -86,6 +99,7 @@
                         <option value="exponential" selected>Exponential</option>
                         <option value="normal">Normal</option>
                         <option value="uniform">Uniform</option>
+                        <option value="gamma">Gamma</option>
                     </select>
                 </div>
 
@@ -129,8 +143,21 @@
                     </div>
                 </div>
 
+                <div id="service-gamma" class="full-width grid-sub" style="display: none; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label class="form-label">Shape (k)</label>
+                        <input id="serviceShape" type="number" step="0.01" min="0.01" class="form-input" placeholder="e.g. 2" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Scale (θ)</label>
+                        <input id="serviceScale" type="number" step="0.01" min="0.01" class="form-input" placeholder="e.g. 0.11" />
+                        <span class="form-hint">Mean = k·θ &nbsp;|&nbsp; Variance = k·θ²</span>
+                    </div>
+                </div>
+
                 <input type="hidden" id="serviceP1" name="ServiceP1" value="0" />
                 <input type="hidden" id="serviceP2" name="ServiceP2" value="0" />
+
 
             </div>
             <div class="formula-preview">
@@ -150,7 +177,7 @@
 <script>
     function updateDistFields(prefix) {
         const type = document.getElementById(prefix + 'DistType').value;
-        ['exponential', 'normal', 'uniform'].forEach(t => {
+        ['exponential', 'normal', 'uniform', 'gamma'].forEach(t => {
             const el = document.getElementById(prefix + '-' + t);
             if (el) el.style.display = (t === type) ? 'grid' : 'none';
         });
@@ -167,6 +194,9 @@
         } else if (type === 'uniform') {
             p1 = document.getElementById(prefix + 'Min').value;
             p2 = document.getElementById(prefix + 'Max').value;
+        } else if (type === 'gamma') {
+            p1 = document.getElementById(prefix + 'Shape').value;
+            p2 = document.getElementById(prefix + 'Scale').value;
         }
         document.getElementById(prefix + 'P1').value = p1 || 0;
         document.getElementById(prefix + 'P2').value = p2 || 0;

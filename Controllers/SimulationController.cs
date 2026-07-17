@@ -12,6 +12,7 @@ namespace ZelburySimulator.Controllers
         private readonly GG1Service _gg1Service;
         private readonly MMSService _mmsService;
         private readonly MGSService _mgsService;
+        private readonly GGSService _ggsService;
 
         // Constructor
         public SimulationController()
@@ -21,6 +22,7 @@ namespace ZelburySimulator.Controllers
             _gg1Service = new GG1Service();
             _mmsService = new MMSService();
             _mgsService = new MGSService();
+            _ggsService = new GGSService();
         }
 
         // ── M/M/1 ───────────────────────────────
@@ -94,6 +96,20 @@ namespace ZelburySimulator.Controllers
         {
             var result = _mgsService.Calculate(input);
             return View("MGSResult", result);
+        }
+
+        // ── G/G/s ───────────────────────────────
+        [HttpGet]
+        public IActionResult GGS()
+        {
+            return View(new GGSInputModel());
+        }
+
+        [HttpPost]
+        public IActionResult GGS(GGSInputModel input)
+        {
+            var result = _ggsService.Calculate(input);
+            return View("GGSResult", result);
         }
     }
 }

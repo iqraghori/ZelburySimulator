@@ -1,15 +1,18 @@
+using System.Collections.Generic;
+
 namespace ZelburySimulator.Models
 {
     public class MM2SimInputModel
     {
         public double Lambda { get; set; } = 2.65;
         public double Mu { get; set; } = 4.50;
-        public int NumCustomers { get; set; } = 8;
     }
 
     public class MM2SimRow
     {
         public int SNo { get; set; }
+        public double CumProb { get; set; }
+        public double CumProbLookup { get; set; }
         public double InterArrivalExp { get; set; }
         public double ArrivalTime { get; set; }
         public double ServiceExp { get; set; }
@@ -19,6 +22,8 @@ namespace ZelburySimulator.Models
         public double TurnAroundTime { get; set; }
         public double WaitTime { get; set; }
         public double ResponseTime { get; set; }
+        public double GanttStart { get; set; }
+        public double GanttDuration { get; set; }
     }
 
     public class MM2SimResultModel

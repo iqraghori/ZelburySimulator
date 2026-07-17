@@ -21,7 +21,7 @@ namespace ZelburySimulator.Controllers
         [HttpPost]
         public IActionResult MM1Sim(MM1SimInputModel input)
         {
-            var result = MM1SimService.Run(input.Lambda, input.Mu, input.NumCustomers);
+            var result = MM1SimService.Run(input.Lambda, input.Mu);
             return View("MM1SimResult", result);
         }
 
@@ -34,8 +34,21 @@ namespace ZelburySimulator.Controllers
         [HttpPost]
         public IActionResult MM2Sim(MM2SimInputModel input)
         {
-            var result = MM2SimService.Run(input.Lambda, input.Mu, input.NumCustomers);
+            var result = MM2SimService.Run(input.Lambda, input.Mu);
             return View("MM2SimResult", result);
+        }
+
+        [HttpGet]
+        public IActionResult MG1Sim()
+        {
+            return View(new MG1SimInputModel());
+        }
+
+        [HttpPost]
+        public IActionResult MG1Sim(MG1SimInputModel input)
+        {
+            var result = MG1SimService.Run(input.Lambda, input.ServiceDistType, input.ServiceP1, input.ServiceP2);
+            return View("MG1SimResult", result);
         }
 
         [HttpGet]
@@ -47,7 +60,7 @@ namespace ZelburySimulator.Controllers
         [HttpPost]
         public IActionResult MG2Sim(MG2SimInputModel input)
         {
-            var result = MG2SimService.Run(input.Lambda, input.ServiceDistType, input.ServiceP1, input.ServiceP2, input.NumCustomers);
+            var result = MG2SimService.Run(input.Lambda, input.ServiceDistType, input.ServiceP1, input.ServiceP2);
             return View("MG2SimResult", result);
         }
     }
