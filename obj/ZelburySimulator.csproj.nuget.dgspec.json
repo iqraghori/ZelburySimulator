@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\iqrah\\OneDrive\\Desktop\\ZelburySimulator\\ZelburySimulator.csproj": {}
+    "C:\\Users\\iqrah\\OneDrive\\Desktop\\ZelburySimulator2.0\\ZelburySimulator.csproj": {}
   },
   "projects": {
-    "C:\\Users\\iqrah\\OneDrive\\Desktop\\ZelburySimulator\\ZelburySimulator.csproj": {
+    "C:\\Users\\iqrah\\OneDrive\\Desktop\\ZelburySimulator2.0\\ZelburySimulator.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\iqrah\\OneDrive\\Desktop\\ZelburySimulator\\ZelburySimulator.csproj",
+        "projectUniqueName": "C:\\Users\\iqrah\\OneDrive\\Desktop\\ZelburySimulator2.0\\ZelburySimulator.csproj",
         "projectName": "ZelburySimulator",
-        "projectPath": "C:\\Users\\iqrah\\OneDrive\\Desktop\\ZelburySimulator\\ZelburySimulator.csproj",
+        "projectPath": "C:\\Users\\iqrah\\OneDrive\\Desktop\\ZelburySimulator2.0\\ZelburySimulator.csproj",
         "packagesPath": "C:\\Users\\iqrah\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\iqrah\\OneDrive\\Desktop\\ZelburySimulator\\obj\\",
+        "outputPath": "C:\\Users\\iqrah\\OneDrive\\Desktop\\ZelburySimulator2.0\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\iqrah\\AppData\\Roaming\\NuGet\\NuGet.Config"

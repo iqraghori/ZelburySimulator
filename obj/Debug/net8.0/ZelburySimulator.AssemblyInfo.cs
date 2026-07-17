@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ZelburySimulator")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f8aaf6a6ce6df2068b657e2627fb6d59d1491056")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ce204c2b71b47ca4e9d912127edd931e7c6e9a17")]
 [assembly: System.Reflection.AssemblyProductAttribute("ZelburySimulator")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ZelburySimulator")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
