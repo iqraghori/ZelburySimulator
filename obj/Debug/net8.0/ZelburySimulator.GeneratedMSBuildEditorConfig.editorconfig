@@ -1,0 +1,131 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = ZelburySimulator
+build_property.RootNamespace = ZelburySimulator
+build_property.ProjectDir = C:\Users\iqrah\OneDrive\Desktop\ZelburySimulator\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\iqrah\OneDrive\Desktop\ZelburySimulator
+build_property._RazorSourceGeneratorDebug = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/SimulationRun/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblJ1blxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/SimulationRun/MG1Sim.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblJ1blxNRzFTaW0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/SimulationRun/MG1SimResult.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblJ1blxNRzFTaW1SZXN1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/SimulationRun/MG2Sim.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblJ1blxNRzJTaW0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/SimulationRun/MG2SimResult.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblJ1blxNRzJTaW1SZXN1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/SimulationRun/MM1Sim.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblJ1blxNTTFTaW0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/SimulationRun/MM1SimResult.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblJ1blxNTTFTaW1SZXN1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/SimulationRun/MM2Sim.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblJ1blxNTTJTaW0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/SimulationRun/MM2SimResult.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblJ1blxNTTJTaW1SZXN1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/Simulation/GG1.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblxHRzEuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/Simulation/GG1Result.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblxHRzFSZXN1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/Simulation/GGS.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblxHR1MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/Simulation/GGSResult.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblxHR1NSZXN1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/Simulation/MG1.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblxNRzEuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/Simulation/MG1Result.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblxNRzFSZXN1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/Simulation/MGS.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblxNR1MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/Simulation/MGSResult.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblxNR1NSZXN1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/Simulation/MM1.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblxNTTEuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/Simulation/MM1Result.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblxNTTFSZXN1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/Simulation/MMS.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblxNTVMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/Simulation/MMSResult.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2ltdWxhdGlvblxNTVNSZXN1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/iqrah/OneDrive/Desktop/ZelburySimulator/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-hh98shgc7j
